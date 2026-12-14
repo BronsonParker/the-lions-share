@@ -100,10 +100,10 @@ function addMessage(who, text) {
   //   Checks if the who parameter is you, adds specific classes according to the who parameter
   if (who === "you") {
     bubble.className =
-      "ml-auto w-fit max-w-[80%] bg-teal-600 text-white rounded-lg px-3 py-2 text-sm";
+      "ml-auto w-fit max-w-[80%] bg-orange-400 text-stone-800 rounded-lg px-3 py-2 text-sm";
   } else {
     bubble.className =
-      "mr-auto w-fit max-w-[80%] bg-stone-200 text-stone-600 rounded-lg px-3 py-2 text-sm";
+      "mr-auto w-fit max-w-[80%] bg-zinc-200 text-stone-600 rounded-lg px-3 py-2 text-sm";
   }
 
   //   Adds the bubble to the messages div
