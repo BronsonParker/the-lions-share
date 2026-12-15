@@ -192,7 +192,7 @@ catSafeQuick.addEventListener("click", function () {
     askUs();
 });
 
-// Calico/Tabby Theme
+// G. Calico/Tabby Theme
 const themeButton = document.getElementById("theme-btn");
 
 function swapBackgrounds(selector, darkClass, lightClass, isCalico) {
