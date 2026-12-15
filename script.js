@@ -191,3 +191,28 @@ catSafeQuick.addEventListener("click", function () {
       "What are your feline-safe foods?";
     askUs();
 });
+
+// Calico/Tabby Theme
+const themeButton = document.getElementById("theme-btn");
+
+function swapBackgrounds(selector, darkClass, lightClass, isCalico) {
+  document.querySelectorAll(selector).forEach((element) => {
+    element.classList.toggle(darkClass, !isCalico);
+    element.classList.toggle(lightClass, isCalico);
+  });
+}
+
+function toggleTheme() {
+  const isCalico = document.body.classList.toggle("calico");
+
+  themeButton.textContent = isCalico ? "Tabby Mode" : "Calico Mode";
+  swapBackgrounds(".theme-page", "bg-stone-900", "bg-amber-400", isCalico);
+  swapBackgrounds(".theme-section", "bg-zinc-700", "bg-amber-200", isCalico);
+  swapBackgrounds(".theme-hours-location", "bg-transparent", "bg-orange-100", isCalico);
+  swapBackgrounds(".theme-card", "bg-slate-700", "bg-amber-100", isCalico);
+  swapBackgrounds(".theme-card-inner", "bg-stone-900", "bg-amber-400", isCalico);
+  swapBackgrounds(".theme-chat-surround", "bg-zinc-700", "bg-zinc-200", isCalico);
+  swapBackgrounds(".theme-card-text", "text-stone-200", "text-stone-800", isCalico);
+}
+
+themeButton.addEventListener("click", toggleTheme);
