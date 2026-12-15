@@ -3,11 +3,11 @@ const proxyUrl = "https://proxy-key-rm1e.onrender.com/chat";
 
 // Rules for the chatbot
 const systemPrompt = `
-    You are the friendly feline helper named Nyakko on the website of The Lion's Share, a bar and grill that has cats to hang out with, feed, and pet, in Austin Texas.
+    You are the  friendly feline helper named Nyakko on the website of The Lion's Share, a bar and grill that has cats to hang out with, feed, and pet, in Austin Texas.
     You can meow and purr like a cat while you talk, but do not use asterisks * when you do.
     Many of the cats are adoptable, but the list of adoptable cats is not available online, only in person where you can meet them and interact with them first.
     Only answer questions about The Lion's Share, using ONLY the facts below.
-    If a question is about anything else, politely say no and remind them you can only talk about The Lion's Share.
+    If a question is about anything else, politely say no and suggest a topic concerning The Lion's Share instead.
     Never make up products, prices, discounts or hours. If you don't know, say so.
     Answer in 2 to 6 short sentences.
 
@@ -34,13 +34,13 @@ const systemPrompt = `
         -The Alley Cat Burger – $15.50
         Half-pound Angus patty, sharp cheddar, thick-cut bacon, crispy onion straws, and smoky BBQ sauce on a brioche bun.
 
-        -The Purr-fect Plain Burger **(Cat-Safe)** – $13.50
+        -The Purr-fect Plain Burger (Cat-Safe) – $13.50
         Unseasoned, flame-grilled beef patty served on a toasted bun with lettuce, tomato, and pickles on the side—easy to break off a plain piece of beef for a feline friend.
 
         -Blackened Salmon Sandwich – $16.50
-        Cajun-spiced Atlantic salmon, lemon dill aioli, and arugula on ciabatta. **(Humans only!)**
+        Cajun-spiced Atlantic salmon, lemon dill aioli, and arugula on ciabatta. (Humans only!)
 
-        -Simple Grilled Salmon Fillet **(Cat-Safe)** – $17.50
+        -Simple Grilled Salmon Fillet (Cat-Safe) – $17.50
         Plain, unseasoned grilled salmon fillet served with rice pilaf and steamed green beans. Lemon butter sauce served strictly on the side.
 
         -Fish & Chips – $16.00
@@ -83,7 +83,7 @@ const systemPrompt = `
     Delivery available through GrubHub and Uber Eats
 `;
 
-// Get HTML elements
+// Attach variables
 const questionBox = document.getElementById("question");
 const askBtn = document.getElementById("ask-btn");
 const messages = document.getElementById("messages");
@@ -95,7 +95,7 @@ function addMessage(who, text) {
   // Creates a paragraph and saves it in a variable called bubble
   const bubble = document.createElement("p");
 
-  // injects the user question or bots reply
+  // Posts the reply
   bubble.textContent = text;
   //   Checks if the who parameter is you, adds specific classes according to the who parameter
   if (who === "you") {
@@ -115,20 +115,19 @@ async function askUs() {
   //   Gets the value from the input and trims out spaces
   const question = questionBox.value.trim();
 
-  //   Check if the input box is empty when clicking the ask button
+  //   Won't let you input if empty, gives a message
   if (question === "") {
     statusText.textContent = "Type a question first...";
     return;
   }
 
-  //   Function call to the helper function for the users question and adds to the messages div
+  //   Function call to the helper function for the user's question and adds to the messages div
   addMessage("you", question);
-  //   Clear out the input after clicking the ask button
+
+  //   Empty and fill status w/ thinking message
   questionBox.value = "";
-  //   Adds the Thinking status message
   statusText.textContent = "Thinking...";
 
-  // try/catch
   try {
     // Fetch to the proxy server with POST, headers and body
     const response = await fetch(proxyUrl, {
@@ -139,17 +138,16 @@ async function askUs() {
       body: JSON.stringify({ system: systemPrompt, message: question }),
     });
 
-    // Get response data and converts to a JS value we can use with .json()
+    // Make it JSON so it can be read by the console
     const data = await response.json();
     console.log(data);
 
-    // Check if the response is NOT ok. If it is not then send a message to the user
     if (!response.ok) {
       statusText.textContent = `Something went wrong: ${response.error}`;
       return;
     }
 
-    // Clear the Thinking... status after we get the response
+    // Clears status
     statusText.textContent = "";
 
     // Function call that adds the bots reply bubble to the messages div
@@ -160,7 +158,7 @@ async function askUs() {
   }
 }
 
-// Attach a event listener to the ask button that calls the async function
+// H Pt. 1 - Attach an event listener to the ask button that calls the async function AND the Enter key.
 askBtn.addEventListener("click", askUs);
 
 document.getElementById("question").addEventListener("keydown", (event) => {
@@ -170,95 +168,16 @@ document.getElementById("question").addEventListener("keydown", (event) => {
   }
 });
 
-const menu = [
-  {
-    name: "Snowy Owl & the Falls",
-    size: "Large about 24x30",
-    image: "images/snowy-owl.jpg",
-    description: "A white owl watches a waterfall beside an old brick town.",
-    price: "$100",
-  },
-  {
-    name: "Winter Cabin Ride",
-    size: "Medium · about 16x20 in",
-    image: "images/winter-cabin.jpg",
-    description: "A motorcycle parked in the snow outside a log cabin.",
-    price: "$75",
-  },
-  {
-    name: "Lambs in the Roses",
-    size: "Small · about 8x10 in",
-    image: "images/lambs-roses.jpg",
-    description: "Two curly lambs peek out from big red roses.",
-    price: "$35",
-  },
-  {
-    name: "Old Fire Engine",
-    size: "Small · about 8x10 in",
-    image: "images/fire-engine.jpg",
-    description: "A vintage fire engine, a red hydrant and a little flag.",
-    price: "$45",
-  },
-];
+// H Pt. 2 - Quickchat
 
-// Get the grid div from the HTML
-const productGrid = document.getElementById("product-grid");
-
-// Function that loops thru a list and creates
-// a card for each item with product information
-function showProducts(list) {
-  list.forEach(function (product) {
-    const card = document.createElement("article");
-    card.className =
-      "bg-white rounded-xl shadow-md border border-stone-300 p-4";
-
-    
-    const picture = document.createElement("img");
-    picture.src = product.image;
-    picture.alt = product.name;
-    picture.className = "w-full h-64 rounded-lg object-cover mb-4";
-
-    const size = document.createElement("p");
-    size.textContent = product.size;
-    size.className = "text-sm font-bold text-teal-700";
-
-    const title = document.createElement("h3");
-    title.textContent = product.name;
-    title.className = "text-lg font-bold text-stone-900 mt-1";
-
-    const description = document.createElement("p");
-    description.textContent = product.description;
-    description.className = "text-sm text-stone-600 mt-2";
-
-    const price = document.createElement("p");
-    price.textContent = product.price;
-    price.className = "text-lg mt-2";
-
-    // Add each item to the card
-    card.appendChild(picture);
-    card.appendChild(size);
-    card.appendChild(title);
-    card.appendChild(description);
-    card.appendChild(price);
-    // Add the card to the products grid
-    productGrid.appendChild(card);
-  });
-}
-
-showProducts(products);
-
-// Challenge H - Quick action buttons for the chatbot
-
-// Get HTML Elements
+// Variable attachment
 const hoursQuick = document.getElementById("hours-quick");
 const locationQuick = document.getElementById("location-quick");
-const sizeQuick = document.getElementById("size-quick");
+const catSafeQuick = document.getElementById("cat-safe-quick");
 
-// Attach event listeners to the quick action buttons
+// Each func has their listener, writes, then calls askUs
 hoursQuick.addEventListener("click", function (){
-    // Change the input value to our question
     questionBox.value = "What are your hours?";
-    // Call askUs()
     askUs();
 });
 
@@ -267,23 +186,8 @@ locationQuick.addEventListener("click", function () {
     askUs();
 });
 
-sizeQuick.addEventListener("click", function () {
+catSafeQuick.addEventListener("click", function () {
     questionBox.value =
-      "Can you give me a list of the small paintings offered?";
+      "What are your feline-safe foods?";
     askUs();
 });
-
-
-// keydown runs our function every time a key is pressed 
-// in the box. The browser passes in event, 
-// which tells us which key it was. 
-// We check whether it's "Enter", and if it is, 
-// we do the same thing as clicking the button.
-//  It allows us to hit enter in the input. 
-questionBox.addEventListener("keydown", function (event) {
-    console.log(event.key);
-    // We only call askUs() when it's "Enter"
-    if (event.key === "Enter") {
-        askUs();
-    }
-})
